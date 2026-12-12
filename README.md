@@ -69,3 +69,8 @@ python src/p5_volumenes.py
 
 
 ---
+
+## 4. Herramientas de IA utilizadas
+
+- **Google Antigravity Orchestrator Carbon :** Retroalimentacion sobre conceptos de interpolación, diferenciación e Integración Numérica y Sugerencias para que el markdown se viera mas profesional (detalle en *Prompts utilizados* de `informe.md`).
+- **Google Antigravity  Claude Opus 5.5 :** revisión del proyecto en general es decir respecto a la rúbrica decirme que correcciones deberia realizar (detalle en *Prompts utilizados* de `informe.md`).
