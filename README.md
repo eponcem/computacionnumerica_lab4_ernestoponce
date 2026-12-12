@@ -47,3 +47,25 @@ computacionnumerica_lab4_ernestoponce/
 ```
 
 ---
+
+## 3. Cómo ejecutar
+
+- **Versión de Python recomendada:** Python 3.10 o superior (probado en Python 3.14.4).
+- **Instalación de dependencias** (ejecutar desde la raíz del repositorio):
+
+```bash
+pip install -r requirements.txt
+```
+
+- **Comandos para ejecutar cada script** (desde la raíz del repositorio; cada script imprime el desarrollo numérico con 4 decimales y unidades, y regenera sus tablas y gráficos en `results/`):
+
+```bash
+python src/p1_newton.py
+python src/p2_vandermonde_lagrange.py
+python src/p3_derivacion.py
+python src/p4_integracion.py
+python src/p5_volumenes.py
+```
+
+
+---
