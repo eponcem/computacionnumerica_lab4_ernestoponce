@@ -360,3 +360,117 @@ $$Q'(t) \approx \frac{Q(t + 1) - Q(t - 1)}{2(1\text{ día})}, \qquad \text{en } 
 ![Tasas de variación en P3](results/p3_tasas_variacion.png)
 
 ---
+
+## Pregunta 4. ¿Cuántos metros cúbicos evacuó el Maule? (Integración de Newton-Cotes por tramos)
+
+Se calcula el volumen $V = \int_{0}^{12} Q(t)\,dt$ entre el 22 de junio ($t = 0$) y el 4 de julio ($t = 12$), utilizando los 13 nodos con paso temporal $h = 1\text{ día} = 86.400,0000\text{ s}$ y expresando todos los volúmenes en millones de metros cúbicos ($\text{Mm}^3 = 10^6\text{ m}^3$).
+
+### 4.1 Regla del Trapecio aplicada en 12 tramos
+
+**Fórmula utilizada:**
+
+$$V_{\text{Trap}} = \sum_{i=0}^{11} \frac{h}{2}\bigl(Q_i + Q_{i+1}\bigr) = \frac{h}{2}\left(Q_0 + 2\sum_{i=1}^{11} Q_i + Q_{12}\right), \qquad \frac{h}{2} = 43.200,0000\text{ s}$$
+
+**Reemplazo de valores:**
+- Suma de nodos interiores ($t = 1$ a $t = 11$):
+  $$\sum_{i=1}^{11} Q_i = 3442,50 + 5481,77 + 5210,95 + 3530,83 + 2414,46 + 1980,53 + 1658,59 + 1457,81 + 1329,45 + 1376,21 + 1533,62 = 29.416,7200\text{ m}^3/\text{s}$$
+- Combinación trapezoidal:
+  $$V_{\text{Trap}} = 43.200\text{ s} \times \bigl(1072,99 + 2(29.416,72) + 1488,36\bigr)\text{ m}^3/\text{s} = 43.200 \times 61.394,7900 = 2.652.254.928,0000\text{ m}^3$$
+
+**Resultado:** $\mathbf{V_{\text{Trap}} = 2652,2549\text{ Mm}^3}$ ($2.652.254.928,0000\text{ m}^3$).
+
+**Interpretación:** La regla del Trapecio entrega el volumen más bajo de los cuatro métodos porque las rectas secantes cortan por debajo de la concavidad negativa alrededor del peak de la crecida.
+
+---
+
+### 4.2 Regla de Simpson 1/3 en 6 bloques de 2 tramos
+
+**Fórmula utilizada:**
+
+$$V_{S1/3} = \sum_{k=0}^{5} \frac{h}{3}\bigl(Q_{2k} + 4Q_{2k+1} + Q_{2k+2}\bigr), \qquad \frac{h}{3} = 28.800,0000\text{ s}$$
+
+**Reemplazo por bloque:**
+- $[0, 2]$: $28.800\,(1072,99 + 4\cdot 3442,50 + 5481,77) = 585.353.088,0000\text{ m}^3 = 585,3531\text{ Mm}^3$
+- $[2, 4]$: $28.800\,(5481,77 + 4\cdot 5210,95 + 3530,83) = 859.864.320,0000\text{ m}^3 = 859,8643\text{ Mm}^3$
+- $[4, 6]$: $28.800\,(3530,83 + 4\cdot 2414,46 + 1980,53) = 436.872.960,0000\text{ m}^3 = 436,8730\text{ Mm}^3$
+- $[6, 8]$: $28.800\,(1980,53 + 4\cdot 1658,59 + 1457,81) = 290.093.760,0000\text{ m}^3 = 290,0938\text{ Mm}^3$
+- $[8, 10]$: $28.800\,(1457,81 + 4\cdot 1329,45 + 1376,21) = 234.772.416,0000\text{ m}^3 = 234,7724\text{ Mm}^3$
+- $[10, 12]$: $28.800\,(1376,21 + 4\cdot 1533,62 + 1488,36) = 259.172.640,0000\text{ m}^3 = 259,1726\text{ Mm}^3$
+
+$$V_{S1/3} = 585,3531 + 859,8643 + 436,8730 + 290,0938 + 234,7724 + 259,1726 = \mathbf{2666,1292\text{ Mm}^3}$$
+
+**Resultado:** $\mathbf{V_{S1/3} = 2666,1292\text{ Mm}^3}$ ($2.666.129.184,0000\text{ m}^3$).
+
+**Interpretación:** Al ajustar parábolas de grado 2 en bloques cortos de 2 días, Simpson 1/3 recupera $+13,8743\text{ Mm}^3$ respecto al Trapecio, concentrando más del $54\%$ del volumen total en los primeros 4 días ($[0, 4]$).
+
+---
+
+### 4.3 Regla de Simpson 3/8 en 4 bloques de 3 tramos
+
+**Fórmula utilizada:**
+
+$$V_{S3/8} = \sum_{k=0}^{3} \frac{3h}{8}\bigl(Q_{3k} + 3Q_{3k+1} + 3Q_{3k+2} + Q_{3k+3}\bigr), \qquad \frac{3h}{8} = 32.400,0000\text{ s}$$
+
+**Reemplazo por bloque:**
+- $[0, 3]$: $32.400\,(1072,99 + 3\cdot 3442,50 + 3\cdot 5481,77 + 5210,95) = 1.071.038.700,0000\text{ m}^3 = 1071,0387\text{ Mm}^3$
+- $[3, 6]$: $32.400\,(5210,95 + 3\cdot 3530,83 + 3\cdot 2414,46 + 1980,53) = 810.886.140,0000\text{ m}^3 = 810,8861\text{ Mm}^3$
+- $[6, 9]$: $32.400\,(1980,53 + 3\cdot 1658,59 + 3\cdot 1457,81 + 1329,45) = 410.157.432,0000\text{ m}^3 = 410,1574\text{ Mm}^3$
+- $[9, 12]$: $32.400\,(1329,45 + 3\cdot 1376,21 + 3\cdot 1533,62 + 1488,36) = 374.132.520,0000\text{ m}^3 = 374,1325\text{ Mm}^3$
+
+$$V_{S3/8} = 1071,0387 + 810,8861 + 410,1574 + 374,1325 = \mathbf{2666,2148\text{ Mm}^3}$$
+
+**Resultado:** $\mathbf{V_{S3/8} = 2666,2148\text{ Mm}^3}$ ($2.666.214.792,0000\text{ m}^3$).
+
+**Interpretación:** Simpson 3/8 prácticamente coincide con Simpson 1/3 (diferencia de solo $0,0856\text{ Mm}^3$, un $0,0032\%$), confirmando la estabilidad de las reglas de orden $O(h^4)$ sobre este hidrograma.
+
+---
+
+### 4.4 Fórmula cerrada de Newton-Cotes de $n = 4$ (Regla de Boole) en 3 bloques de 4 tramos
+
+**Fórmula utilizada:**
+
+$$V_{NC4} = \sum_{k=0}^{2} \frac{2h}{45}\bigl(7Q_{4k} + 32Q_{4k+1} + 12Q_{4k+2} + 32Q_{4k+3} + 7Q_{4k+4}\bigr), \qquad \frac{2h}{45} = 3.840,0000\text{ s}$$
+
+**Reemplazo por bloque:**
+- $[0, 4]$: $3.840\,(7\cdot 1072,99 + 32\cdot 3442,50 + 12\cdot 5481,77 + 32\cdot 5210,95 + 7\cdot 3530,83) = 1.439.686.579,2000\text{ m}^3 = 1439,6866\text{ Mm}^3$
+- $[4, 8]$: $3.840\,(7\cdot 3530,83 + 32\cdot 2414,46 + 12\cdot 1980,53 + 32\cdot 1658,59 + 7\cdot 1457,81) = 725.853.849,6000\text{ m}^3 = 725,8538\text{ Mm}^3$
+- $[8, 12]$: $3.840\,(7\cdot 1457,81 + 32\cdot 1329,45 + 12\cdot 1376,21 + 32\cdot 1533,62 + 7\cdot 1488,36) = 494.422.848,0000\text{ m}^3 = 494,4228\text{ Mm}^3$
+
+$$V_{NC4} = 1439,6866 + 725,8538 + 494,4228 = \mathbf{2659,9633\text{ Mm}^3}$$
+
+**Resultado:** $\mathbf{V_{NC4} = 2659,9633\text{ Mm}^3}$ ($2.659.963.276,8000\text{ m}^3$).
+
+**Interpretación:** La regla de grado 4 arroja un valor intermedio entre Trapecio y Simpson ($6,1659\text{ Mm}^3$ debajo de Simpson 1/3), evidenciando que en bloques anchos de 4 días la ponderación menor del nodo central ($12$ frente a $32$ en los adyacentes) responde sensiblemente a la forma aguda del peak en $t = 2$.
+
+---
+
+### 4.5 Volumen en exceso atribuible al temporal y comparación con el embalse Colbún
+
+**Fórmulas utilizadas:**
+
+$$V_{\text{base}} = Q_{\text{base}} \cdot (12\text{ días} \times 86.400\text{ s/día}), \qquad V_{\text{exceso}} = V_{S1/3} - V_{\text{base}}, \qquad \%_{\text{Colbún}} = \frac{V_{\text{exceso}}}{V_{\text{Colbún}}} \times 100\%$$
+
+**Reemplazo de valores:**
+- Volumen base sin temporal ($Q_{\text{base}} = 268,1500\text{ m}^3/\text{s}$ durante $12 \times 86.400 = 1.036.800,0000\text{ s}$):
+  $$V_{\text{base}} = 268,1500\text{ m}^3/\text{s} \times 1.036.800,0000\text{ s} = 278.017.920,0000\text{ m}^3 = 278,0179\text{ Mm}^3$$
+- Volumen en exceso (restando al resultado de Simpson 1/3, inciso 2):
+  $$V_{\text{exceso}} = 2666,1292\text{ Mm}^3 - 278,0179\text{ Mm}^3 = \mathbf{2388,1113\text{ Mm}^3}$$
+- Comparación con la capacidad del embalse Colbún ($V_{\text{Colbún}} = 1544,0000\text{ Mm}^3$):
+  $$\%_{\text{Colbún}} = \frac{2388,1113\text{ Mm}^3}{1544,0000\text{ Mm}^3} \times 100\% = \mathbf{154,6704\%} \quad (1,5467\text{ veces su capacidad})$$
+
+**Tabla resumen de volúmenes (Pregunta 4):**
+
+| Regla / Concepto | Bloques aplicados | Orden del error | Volumen $[\text{m}^3]$ | Volumen $[\text{Mm}^3]$ |
+| :--- | :--- | :---: | :---: | :---: |
+| Trapecio | 12 tramos de 1 día | $O(h^2)$ | 2.652.254.928,0000 | **2652,2549** |
+| Simpson 1/3 | 6 bloques de 2 tramos | $O(h^4)$ | 2.666.129.184,0000 | **2666,1292** |
+| Simpson 3/8 | 4 bloques de 3 tramos | $O(h^4)$ | 2.666.214.792,0000 | **2666,2148** |
+| Newton-Cotes $n = 4$ (Boole) | 3 bloques de 4 tramos | $O(h^6)$ | 2.659.963.276,8000 | **2659,9633** |
+| Volumen base sin temporal | $268,15\text{ m}^3/\text{s} \times 12\text{ días}$ | | 278.017.920,0000 | **278,0179** |
+| **Exceso del temporal (S1/3 − base)** | **154,6704 % del embalse Colbún** | | **2.388.111.264,0000** | **2388,1113** |
+
+**Interpretación.** El exceso estimado que pasó por el río en esos 12 días equivale al $154,6704\%$ de la capacidad de Colbún y la supera en $844,1113\text{ Mm}^3$. Para estimar cuánto de la crecida habría podido retener el embalse harían falta el espacio disponible al inicio, los caudales de entrada y las descargas durante el temporal.
+
+![Integración del caudal del río Maule en P4](results/p4_integracion_caudal.png)
+
+---
