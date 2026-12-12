@@ -270,3 +270,93 @@ Ambos polinomios coinciden en ubicar el peak la mañana del 24 de junio con una 
 ![Estimación del peak de crecida en P2](results/p2_peak_crecida.png)
 
 ---
+
+## Pregunta 3. Tasas de variación (Diferenciación numérica)
+
+### 3.1 Tabla de intensidad de lluvia $P'(t)$ con fórmula central de 3 puntos ($h = 3\text{ h}$)
+
+**Fórmula utilizada:**
+
+$$P'(t) \approx \frac{P(t + h) - P(t - h)}{2h}, \qquad h = 3\text{ h} \implies 2h = 6\text{ h}$$
+
+**Reemplazo de valores y tabla de resultados:**
+
+| $t\text{ [h]}$ | Fecha y hora | $P(t - 3)\text{ [mm]}$ | $P(t + 3)\text{ [mm]}$ | Desarrollo $\frac{P(t+3) - P(t-3)}{6}$ | $P'(t)\text{ [mm/h]}$ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 6 | 22 jun, 06:00 | 1,4000 | 23,6000 | $(23,6000 - 1,4000) / 6$ | **3,7000** |
+| 18 | 22 jun, 18:00 | 36,7000 | 53,0000 | $(53,0000 - 36,7000) / 6$ | **2,7167** |
+| 30 | 23 jun, 06:00 | 55,8000 | 70,7000 | $(70,7000 - 55,8000) / 6$ | **2,4833** |
+| 54 | 24 jun, 06:00 | 90,6000 | 102,2000 | $(102,2000 - 90,6000) / 6$ | **1,9333** |
+| 78 | 25 jun, 06:00 | 122,7000 | 149,7000 | $(149,7000 - 122,7000) / 6$ | **4,5000** |
+
+**Resultado:** Entre los instantes evaluados, la lluvia fue más intensa en **$\mathbf{t = 78\text{ h}}$ (25 de junio a las 06:00 h)**, con $\mathbf{P'(78) = 4,5000\text{ mm/h}}$.
+
+**Interpretación:** La serie refleja dos pulsos lluviosos fuertes en Talca, uno al inicio del evento ($3,7000\text{ mm/h}$ el 22 jun a las 06:00) y otro aún más intenso la madrugada del 25 de junio ($4,5000\text{ mm/h}$). Entre ambos hubo un periodo de lluvia más moderada.
+
+---
+
+### 3.2 Cálculo de $P'(78)$ con $h = 1\text{ h}$ y efecto del tamaño de paso $h$
+
+**Fórmula utilizada:**  
+Usando el registro horario adicional de la Tabla 1 ($P(77) = 141,5000\text{ mm}$ y $P(79) = 148,7000\text{ mm}$) en la misma fórmula central con $h = 1\text{ h}$:
+
+$$P'(78) \approx \frac{P(79) - P(77)}{2(1\text{ h})}$$
+
+**Reemplazo de valores:**
+
+$$P'(78)_{h=1} = \frac{148,7000\text{ mm} - 141,5000\text{ mm}}{2,0000\text{ h}} = \frac{7,2000\text{ mm}}{2,0000\text{ h}} = \mathbf{3,6000\text{ mm/h}}$$
+
+**Resultado:** Con $h = 1\text{ h}$ se obtiene $\mathbf{3,6000\text{ mm/h}}$, valor que es $0,9000\text{ mm/h}$ ($20,0000\%$) menor que los $4,5000\text{ mm/h}$ obtenidos con $h = 3\text{ h}$.
+
+**¿Cuál representa mejor la intensidad a las 06:00 del 25 de junio y por qué?**  
+El valor con **$h = 1\text{ h}$ ($3,6000\text{ mm/h}$)** representa mejor la intensidad instantánea a las 06:00 h por dos razones: primero, la fórmula central de 3 puntos tiene un **error de truncamiento de orden $O(h^2)$** ($E_T = -\frac{h^2}{6}P'''(\xi)$), por lo que reducir el paso de $h = 3\text{ h}$ a $h = 1\text{ h}$ disminuye el factor $h^2$ en **9 veces** sin que el error de redondeo de los datos (cada lectura tiene $\pm 0,05\text{ mm}$, así que en el peor caso $(0,05 + 0,05)\text{ mm}/(2 \cdot 1\text{ h}) = \pm 0,05\text{ mm/h}$, muy inferior a la diferencia de $0,9000\text{ mm/h}$ observada) alcance a contaminar el resultado; segundo, por la **naturaleza de los datos**, entre $t = 75$ y $t = 77\text{ h}$ cayó un chubasco violento de $18,8000\text{ mm}$ en $2\text{ h}$ ($\sim 9,4\text{ mm/h}$) mientras que entre $t = 79$ y $t = 81\text{ h}$ solo cayeron $1,0000\text{ mm}$. La ventana ancha de $6\text{ h}$ ($h = 3\text{ h}$, de 03:00 a 09:00) promedia ese aguacero previo e infla artificialmente el valor en $t = 78\text{ h}$, mientras que $h = 1\text{ h}$ (05:00 a 07:00) refleja con mayor fidelidad la tasa real justo a las 06:00 h.
+
+---
+
+### 3.3 Conversión de la mayor intensidad del inciso 1 a $\text{m}^3/\text{h}$ sobre Talca
+
+**Fórmula utilizada:**  
+Como $1\text{ mm} = 0,001\text{ m}^3/\text{m}^2$ y $1\text{ km}^2 = 10^6\text{ m}^2$:
+
+$$\dot{V} = i_{\max} \cdot \left(0,001\text{ }\frac{\text{m}^3}{\text{m}^2\cdot\text{mm}}\right) \cdot A_{\text{Talca}}$$
+
+**Reemplazo de valores:**
+- $i_{\max} = P'(78)_{h=3} = 4,5000\text{ mm/h} \implies 0,0045\text{ m}^3/(\text{m}^2\cdot\text{h})$
+- $A_{\text{Talca}} = 232,0000\text{ km}^2 = 232.000.000,0000\text{ m}^2$
+
+$$\dot{V} = 0,0045\text{ }\frac{\text{m}^3}{\text{m}^2\cdot\text{h}} \times 232.000.000,0000\text{ m}^2 = \mathbf{1.044.000,0000\text{ m}^3/\text{h}}$$
+
+**Resultado.** Al aplicar la intensidad de $4,5000\text{ mm/h}$ a toda la superficie de Talca, se estima un volumen de lluvia por hora de $\mathbf{1.044.000,0000\text{ m}^3/\text{h}}$.
+
+**Interpretación.** Si la intensidad media entre las 03:00 y las 09:00 del 25 de junio fue uniforme en los $232\text{ km}^2$ de la comuna, el volumen por hora equivale a $417,6000$ piscinas olímpicas de $2500\text{ m}^3$ cada una.
+
+---
+
+### 3.4 Tabla de variación de caudal $Q'(t)$ con fórmula central ($h = 1\text{ día}$)
+
+**Fórmula utilizada:**
+
+$$Q'(t) \approx \frac{Q(t + 1) - Q(t - 1)}{2(1\text{ día})}, \qquad \text{en } (\text{m}^3/\text{s})/\text{día}$$
+
+**Reemplazo de valores y tabla de resultados:**
+
+| $t\text{ [días]}$ | Fecha | $Q(t - 1)\text{ [m}^3/\text{s]}$ | $Q(t + 1)\text{ [m}^3/\text{s]}$ | Desarrollo $\frac{Q(t+1) - Q(t-1)}{2}$ | $Q'(t)\text{ [(m}^3/\text{s})/\text{día]}$ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | 23 jun | 1072,9900 | 5481,7700 | $(5481,7700 - 1072,9900) / 2$ | **2204,3900** |
+| 2 | 24 jun | 3442,5000 | 5210,9500 | $(5210,9500 - 3442,5000) / 2$ | **884,2250** |
+| 3 | 25 jun | 5481,7700 | 3530,8300 | $(3530,8300 - 5481,7700) / 2$ | **-975,4700** |
+| 4 | 26 jun | 5210,9500 | 2414,4600 | $(2414,4600 - 5210,9500) / 2$ | **-1398,2450** |
+| 5 | 27 jun | 3530,8300 | 1980,5300 | $(1980,5300 - 3530,8300) / 2$ | **-775,1500** |
+| 6 | 28 jun | 2414,4600 | 1658,5900 | $(1658,5900 - 2414,4600) / 2$ | **-377,9350** |
+| 7 | 29 jun | 1980,5300 | 1457,8100 | $(1457,8100 - 1980,5300) / 2$ | **-261,3600** |
+
+**Resultados y relación con la Pregunta 2:**
+- **Día en que el río subió más rápido:** **$t = 1\text{ día}$ (23 de junio)**, con $Q'(1) = \mathbf{+2204,3900\text{ (m}^3/\text{s})/\text{día}}$.
+- **Día en que el río bajó más rápido:** **$t = 4\text{ días}$ (26 de junio)**, con $Q'(4) = \mathbf{-1398,2450\text{ (m}^3/\text{s})/\text{día}}$.
+- Las diferencias centrales pasan de $+884,2250$ a $-975,4700\ (\mathrm{m}^3/\mathrm{s})/\text{día}$ entre el 24 y el 25 de junio. El cambio de signo es coherente con un máximo entre los días 2 y 3. Al interpolar linealmente esas dos tasas se obtiene un cero en $t \approx 2,4755\text{ días}$. En ese mismo intervalo se ubican los máximos de P2 ($2,4419\text{ días}$ con el cúbico y $2,3828\text{ días}$ con el cuadrático). Las tres estimaciones usan los mismos promedios diarios, por lo que la hora del máximo depende del modelo elegido.
+
+**Interpretación:** El hidrograma del Maule es marcadamente asimétrico: la crecida sube con casi un $58\%$ más de rapidez ($+2204,3900\text{ (m}^3/\text{s})/\text{día}$) de lo que desciende en su día de mayor vaciado ($-1398,2450\text{ (m}^3/\text{s})/\text{día}$).
+
+![Tasas de variación en P3](results/p3_tasas_variacion.png)
+
+---
