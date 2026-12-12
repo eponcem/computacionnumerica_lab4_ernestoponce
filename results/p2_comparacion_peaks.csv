@@ -1,0 +1,3 @@
+Modelo,Nodos S [dias],t* [dias],Fecha y hora aproximada,Caudal maximo [m3/s],Tipo de calculo
+Grado 3 (Cubico),"{0, 1, 2, 3}",2.4419,24 de junio de 2023 a las 10:36 h,5764.2986,Interpolacion
+Grado 2 (Cuadratico),"{1, 2, 3}",2.3828,24 de junio de 2023 a las 09:11 h,5650.9958,Interpolacion

@@ -147,3 +147,126 @@ Si $P$ tiene cinco derivadas continuas en el intervalo, el resto de grado 4 pued
 ![Interpolación de Newton en P1](results/p1_interpolacion_newton.png)
 
 ---
+
+## Pregunta 2. ¿Cuándo y cuánto fue el peak de la crecida? (Vandermonde y Lagrange)
+
+Se modela el caudal medio diario del río Maule cerca de Constitución en los 4 nodos $S = \{0, 1, 2, 3\}\text{ días}$ (22 al 25 de junio de 2023), con $Q(0) = 1072,9900$, $Q(1) = 3442,5000$, $Q(2) = 5481,7700$ y $Q(3) = 5210,9500\text{ m}^3/\text{s}$.
+
+### 2.1 Sistema $AX = B$ de $4 \times 4$ con la matriz de Vandermonde
+
+**Fórmula utilizada:**  
+Evaluamos $P_3(t) = a_3 t^3 + a_2 t^2 + a_1 t + a_0$ en cada nodo $t_i \in \{0, 1, 2, 3\}$ formando el sistema $AX = B$:
+
+$$\begin{bmatrix} 0^3 & 0^2 & 0 & 1 \\ 1^3 & 1^2 & 1 & 1 \\ 2^3 & 2^2 & 2 & 1 \\ 3^3 & 3^2 & 3 & 1 \end{bmatrix} \begin{bmatrix} a_3 \\ a_2 \\ a_1 \\ a_0 \end{bmatrix} = \begin{bmatrix} 1072,9900 \\ 3442,5000 \\ 5481,7700 \\ 5210,9500 \end{bmatrix} \implies \begin{bmatrix} 0 & 0 & 0 & 1 \\ 1 & 1 & 1 & 1 \\ 8 & 4 & 2 & 1 \\ 27 & 9 & 3 & 1 \end{bmatrix} \begin{bmatrix} a_3 \\ a_2 \\ a_1 \\ a_0 \end{bmatrix} = \begin{bmatrix} 1072,9900 \\ 3442,5000 \\ 5481,7700 \\ 5210,9500 \end{bmatrix}$$
+
+**Desarrollo (Eliminación Gaussiana):**  
+De la fila 1 se obtiene de inmediato $a_0 = 1072,9900\text{ m}^3/\text{s}$. Restando $a_0$ a las ecuaciones 2, 3 y 4:
+1. $a_3 + a_2 + a_1 = 2369,5100$
+2. $8a_3 + 4a_2 + 2a_1 = 4408,7800 \implies 4a_3 + 2a_2 + a_1 = 2204,3900$
+3. $27a_3 + 9a_2 + 3a_1 = 4137,9600 \implies 9a_3 + 3a_2 + a_1 = 1379,3200$
+
+Restando (1) de (2) y (2) de (3): $3a_3 + a_2 = -165,1200$ y $5a_3 + a_2 = -825,0700$, de donde $2a_3 = -659,9500 \implies a_3 = -329,9750$, luego $a_2 = -165,1200 - 3(-329,9750) = 824,8050$, y finalmente $a_1 = 2369,5100 - (-329,9750) - 824,8050 = 1874,6800$.
+
+**Resultado:**
+- $a_3 = \mathbf{-329,9750\text{ (m}^3/\text{s})/\text{día}^3}$
+- $a_2 = \mathbf{824,8050\text{ (m}^3/\text{s})/\text{día}^2}$
+- $a_1 = \mathbf{1874,6800\text{ (m}^3/\text{s})/\text{día}}$
+- $a_0 = \mathbf{1072,9900\text{ m}^3/\text{s}}$
+
+$$P_3(t) = -329,9750\,t^3 + 824,8050\,t^2 + 1874,6800\,t + 1072,9900 \quad [\text{m}^3/\text{s}]$$
+
+**Interpretación:** El coeficiente cúbico negativo ($a_3 = -329,9750$) y el cuadrático positivo ($a_2 = 824,8050$) reproducen la rápida aceleración inicial de la crecida del 22 al 24 de junio seguida de un cambio de concavidad y descenso posterior.
+
+---
+
+### 2.2 Polinomio en forma de Lagrange y verificación en $t = 2,5\text{ días}$
+
+**Fórmula utilizada:**
+
+$$P_3(t) = \sum_{i=0}^{3} Q(t_i)\,L_i(t), \qquad L_i(t) = \prod_{\substack{j=0 \\ j \neq i}}^{3} \frac{t - t_j}{t_i - t_j}$$
+
+Polinomios base para $S = \{0, 1, 2, 3\}$:
+- $L_0(t) = \frac{(t - 1)(t - 2)(t - 3)}{(0 - 1)(0 - 2)(0 - 3)} = -\frac{(t - 1)(t - 2)(t - 3)}{6}$
+- $L_1(t) = \frac{t(t - 2)(t - 3)}{(1 - 0)(1 - 2)(1 - 3)} = \frac{t(t - 2)(t - 3)}{2}$
+- $L_2(t) = \frac{t(t - 1)(t - 3)}{(2 - 0)(2 - 1)(2 - 3)} = -\frac{t(t - 1)(t - 3)}{2}$
+- $L_3(t) = \frac{t(t - 1)(t - 2)}{(3 - 0)(3 - 1)(3 - 2)} = \frac{t(t - 1)(t - 2)}{6}$
+
+Reemplazando los caudales de la Tabla 2, el polinomio en forma de Lagrange queda:
+
+$$P_3(t) = -1072,9900\,\frac{(t-1)(t-2)(t-3)}{6} + 3442,5000\,\frac{t(t-2)(t-3)}{2} - 5481,7700\,\frac{t(t-1)(t-3)}{2} + 5210,9500\,\frac{t(t-1)(t-2)}{6} \quad [\text{m}^3/\text{s}]$$
+
+**Reemplazo de valores en $t = 2,5\text{ días}$:**
+- **Por Vandermonde:**
+  $$P_3(2,5) = -329,9750(2,5)^3 + 824,8050(2,5)^2 + 1874,6800(2,5) + 1072,9900$$
+  $$P_3(2,5) = -5155,8594 + 5155,0313 + 4686,7000 + 1072,9900 = \mathbf{5758,8619\text{ m}^3/\text{s}}$$
+- **Por Lagrange:**
+  - $L_0(2,5) = -\frac{(1,5)(0,5)(-0,5)}{6} = 0,0625 \implies Q(0)L_0(2,5) = 67,0619\text{ m}^3/\text{s}$
+  - $L_1(2,5) = \frac{(2,5)(0,5)(-0,5)}{2} = -0,3125 \implies Q(1)L_1(2,5) = -1075,7812\text{ m}^3/\text{s}$
+  - $L_2(2,5) = -\frac{(2,5)(1,5)(-0,5)}{2} = 0,9375 \implies Q(2)L_2(2,5) = 5139,1594\text{ m}^3/\text{s}$
+  - $L_3(2,5) = \frac{(2,5)(1,5)(0,5)}{6} = 0,3125 \implies Q(3)L_3(2,5) = 1628,4219\text{ m}^3/\text{s}$
+  $$P_3(2,5) = 67,0619 - 1075,7812 + 5139,1594 + 1628,4219 = \mathbf{5758,8619\text{ m}^3/\text{s}}$$
+
+**Resultado:** Ambas formas entregan exactamente $\mathbf{P_3(2,5) = 5758,8619\text{ m}^3/\text{s}}$ (diferencia numérica $1,8190 \times 10^{-12}\text{ m}^3/\text{s}$).
+
+**Interpretación:** La igualdad exacta valida tanto la solución del sistema de Vandermonde como la construcción de los pesos de Lagrange, y ya muestra que a mitad del 24 de junio el caudal supera los $5481,7700\text{ m}^3/\text{s}$ registrados como promedio diario.
+
+---
+
+### 2.3 Derivación de $P_3(t)$, raíz física, peak y fecha/hora aproximada
+
+**Fórmula utilizada:**  
+Derivamos $P_3(t)$ e igualamos a cero para localizar los puntos críticos, resolviendo la ecuación cuadrática con $t = \frac{-B \pm \sqrt{B^2 - 4AC}}{2A}$:
+
+$$P_3'(t) = 3a_3 t^2 + 2a_2 t + a_1 = -989,9250\,t^2 + 1649,6100\,t + 1874,6800 = 0$$
+
+**Reemplazo de valores:**
+- Discriminante:
+  $$\Delta = (1649,6100)^2 - 4(-989,9250)(1874,6800) = 2.721.213,1521 + 7.423.170,3960 = 10.144.383,5481$$
+  $$\sqrt{\Delta} = 3185,0249\text{ (m}^3/\text{s})/\text{día}^2$$
+- Raíces:
+  - $t_1 = \frac{-1649,6100 - 3185,0249}{2(-989,9250)} = \frac{-4834,6349}{-1979,8500} = \mathbf{2,4419\text{ días}}$
+  - $t_2 = \frac{-1649,6100 + 3185,0249}{2(-989,9250)} = \frac{1535,4149}{-1979,8500} = \mathbf{-0,7755\text{ días}}$
+
+**Elección de la raíz con sentido físico:**  
+Se elige **$t^* = 2,4419\text{ días}$** por dos argumentos simultáneos:
+1. **Dominio físico e interpolación:** $t_1 = 2,4419\text{ días} \in [0, 3]$ (entre el 24 y 25 de junio, durante el máximo de la crecida), mientras que $t_2 = -0,7755\text{ días} \notin [0, 3]$ cae fuera del intervalo de ajuste (21 de junio, previo al temporal).
+2. **Criterio de la segunda derivada:** $P_3''(t) = -1979,8500\,t + 1649,6100$. En $t_1 = 2,4419\text{ días}$, $P_3''(2,4419) = -3185,0249 < 0$ (**máximo local**), mientras que en $t_2 = -0,7755\text{ días}$, $P_3''(-0,7755) = +3185,0249 > 0$ (mínimo local espurio).
+
+**Caudal máximo y conversión a fecha/hora:**
+- Caudal en el peak:
+  $$P_3(2,4419) = -329,9750(2,4419)^3 + 824,8050(2,4419)^2 + 1874,6800(2,4419) + 1072,9900 = \mathbf{5764,2986\text{ m}^3/\text{s}}$$
+- Conversión a fecha y hora (tomando $t = 0$ como las 00:00 del 22 de junio):
+  - Parte entera: $2\text{ días} \implies \text{24 de junio de 2023}$.
+  - Parte fraccionaria: $0,44191979 \times 24\text{ h} = 10,6061\text{ h} = 10\text{ h y } 0,6061 \times 60\text{ min} = 36,36\text{ min} \approx \mathbf{10:36\text{ h}}$.
+
+**Resultado:** Instante del peak $\mathbf{t^* = 2,4419\text{ días}}$ (**24 de junio de 2023 a las 10:36 h aprox.**) con caudal máximo $\mathbf{P_3(t^*) = 5764,2986\text{ m}^3/\text{s}}$. *(Nota: si cada promedio diario de la Tabla 2 se centrara a las 12:00 h de su día calendario, la referencia horaria se desplazaría +12 h, es decir, hacia las 22:36 h del 24 de junio. Además, la fuente indica que las fechas de GloFAS están en hora GMT; en hora de Chile continental (UTC−4 en junio) las 10:36 GMT corresponden a las 06:36 h del 24 de junio).*
+
+**Interpretación:** El modelo cúbico ubica el máximo del río Maule durante el 24 de junio con un caudal casi $21,5$ veces mayor que el caudal previo al temporal ($268,1500\text{ m}^3/\text{s}$), explicando la magnitud de las evacuaciones en Constitución.
+
+---
+
+### 2.4 Polinomio de grado 2 en $S = \{1, 2, 3\}$, comparación e interpolación/extrapolación
+
+**Fórmula utilizada:**  
+Ajustamos $P_2(t) = b_2 t^2 + b_1 t + b_0$ sobre los 3 nodos $S = \{1, 2, 3\}$ ($Q(1)=3442,5000$, $Q(2)=5481,7700$, $Q(3)=5210,9500\text{ m}^3/\text{s}$):
+
+$$\begin{bmatrix} 1 & 1 & 1 \\ 4 & 2 & 1 \\ 9 & 3 & 1 \end{bmatrix} \begin{bmatrix} b_2 \\ b_1 \\ b_0 \end{bmatrix} = \begin{bmatrix} 3442,5000 \\ 5481,7700 \\ 5210,9500 \end{bmatrix}$$
+
+**Reemplazo y solución:**
+- $b_2 = -1155,0450\text{ (m}^3/\text{s})/\text{día}^2$, $b_1 = 5504,4050\text{ (m}^3/\text{s})/\text{día}$, $b_0 = -906,8600\text{ m}^3/\text{s}$.
+- $P_2(t) = -1155,0450\,t^2 + 5504,4050\,t - 906,8600\text{ m}^3/\text{s}$.
+- Derivando: $P_2'(t) = -2310,0900\,t + 5504,4050 = 0 \implies t^*_2 = \frac{5504,4050}{2310,0900} = \mathbf{2,3828\text{ días}}$ (máximo pues $P_2''(t) = -2310,0900 < 0$).
+- Caudal máximo: $P_2(2,3828) = \mathbf{5650,9958\text{ m}^3/\text{s}}$.
+- Fecha y hora: $2\text{ días} + 0,382766 \times 24\text{ h} = 2\text{ días y } 9,1864\text{ h} \approx$ **24 de junio de 2023 a las 09:11 h aprox.**
+
+| Modelo | Nodos $S\text{ [días]}$ | Instante $t^*\text{ [días]}$ | Fecha y hora aprox. | Caudal máximo $[\text{m}^3/\text{s}]$ | Tipo de cálculo |
+| :--- | :---: | :---: | :--- | :---: | :---: |
+| Grado 3 ($P_3$) | $\{0, 1, 2, 3\}$ | 2,4419 | 24 jun 2023, 10:36 h | 5764,2986 | Interpolación ($t^* \in [0, 3]$) |
+| Grado 2 ($P_2$) | $\{1, 2, 3\}$ | 2,3828 | 24 jun 2023, 09:11 h | 5650,9958 | Interpolación ($t^*_2 \in [1, 3]$) |
+
+**Comparación y clasificación:**  
+Ambos polinomios coinciden en ubicar el peak la mañana del 24 de junio con una diferencia de apenas $0,0592\text{ días}$ ($1,4197\text{ h}$) y $113,3027\text{ m}^3/\text{s}$ ($\approx 2,0\%$), siendo $P_3$ ligeramente mayor porque incorpora la fuerte pendiente de ascenso desde $t = 0$. **Ambos cálculos son interpolación**, pues tanto $t^* = 2,4419 \in [0, 3]$ como $t^*_2 = 2,3828 \in [1, 3]$ caen estrictamente dentro del intervalo comprendido por sus nodos soporte.
+
+![Estimación del peak de crecida en P2](results/p2_peak_crecida.png)
+
+---
