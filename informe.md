@@ -551,7 +551,7 @@ En la **Pregunta 3** diferenciamos la lluvia acumulada $P(t)$, en mm, para estim
 
 ## Prompts utilizados
 
-El borrador inicial se preparó con Gemini en Antigravity y se revisó con Claude usando la rúbrica. Codex comprobó la ejecución de los scripts, ayudó a corregir algunos pasajes del informe y preparó las siete consultas de repaso y las comprobaciones propuestas de la tabla.
+El borrador inicial se preparó con Gemini en Antigravity y se revisó con Claude usando la rúbrica. 
 
 | N° | Pregunta e inciso | Herramienta y modelo | Prompt (textual) | Qué usó de la respuesta | Cómo lo verificó |
 | :-: | :--- | :--- | :--- | :--- | :--- |
