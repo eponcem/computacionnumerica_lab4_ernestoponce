@@ -474,3 +474,77 @@ $$V_{\text{base}} = Q_{\text{base}} \cdot (12\text{ días} \times 86.400\text{ s
 ![Integración del caudal del río Maule en P4](results/p4_integracion_caudal.png)
 
 ---
+
+## Pregunta 5. Metros cúbicos llovidos sobre Talca y análisis crítico
+
+### 5.1 Volumen total de agua llovida sobre Talca en los 4 días y piscinas olímpicas
+
+**Fórmulas utilizadas:**
+
+$$V_{\text{Talca}} = P(96) \cdot \left(0,001\text{ }\frac{\text{m}^3}{\text{m}^2\cdot\text{mm}}\right) \cdot A_{\text{Talca}}, \qquad N_{\text{piscinas}} = \frac{V_{\text{Talca}}}{2.500,0000\text{ m}^3/\text{piscina}}$$
+
+**Reemplazo de valores:**
+- $P(96) = 155,8000\text{ mm} = 0,1558\text{ m}^3/\text{m}^2$
+- $A_{\text{Talca}} = 232,0000\text{ km}^2 = 232.000.000,0000\text{ m}^2$
+- Volumen total:
+  $$V_{\text{Talca}} = 0,1558\text{ m} \times 232.000.000,0000\text{ m}^2 = \mathbf{36.145.600,0000\text{ m}^3} \quad (36,1456\text{ Mm}^3)$$
+- Equivalencia en piscinas olímpicas de $2.500\text{ m}^3$:
+  $$N_{\text{piscinas}} = \frac{36.145.600,0000\text{ m}^3}{2.500,0000\text{ m}^3/\text{piscina}} = \mathbf{14.458,2400\text{ piscinas olímpicas}}$$
+
+**Resultado:** Cayeron $\mathbf{36.145.600,0000\text{ m}^3}$ ($36,1456\text{ Mm}^3$) sobre la comuna de Talca, equivalentes a $\mathbf{14.458,2400\text{ piscinas olímpicas}}$.
+
+**Interpretación:** Aunque $36,1456\text{ Mm}^3$ representa apenas un $1,51\%$ del exceso evacuado por toda la cuenca del Maule en Constitución ($2388,1113\text{ Mm}^3$), se concentra sobre una única comuna de $232\text{ km}^2$, generando una lámina media de casi $15,6\text{ cm}$ de agua en 4 días.
+
+---
+
+### 5.2 Lluvia diaria del 23 y 24 de junio con $P(48)$ estimado vs real
+
+**Fórmulas utilizadas:**  
+El 23 de junio abarca desde $t = 24\text{ h}$ ($P(24) = 54,6000\text{ mm}$) hasta $t = 48\text{ h}$, y el 24 de junio abarca desde $t = 48\text{ h}$ hasta $t = 72\text{ h}$ ($P(72) = 114,8000\text{ mm}$):
+
+$$\Delta P_{23\text{ jun}} = P(48) - P(24), \qquad \Delta P_{24\text{ jun}} = P(72) - P(48)$$
+
+**Reemplazo de valores:**
+- **Con $P(48)_{\text{est}} = 82,9100\text{ mm}$ (Pregunta 1):**
+  - 23 de junio: $82,9100 - 54,6000 = \mathbf{28,3100\text{ mm}}$
+  - 24 de junio: $114,8000 - 82,9100 = \mathbf{31,8900\text{ mm}}$
+- **Con $P(48)_{\text{real}} = 82,4000\text{ mm}$ (respaldo):**
+  - 23 de junio: $82,4000 - 54,6000 = \mathbf{27,8000\text{ mm}}$
+  - 24 de junio: $114,8000 - 82,4000 = \mathbf{32,4000\text{ mm}}$
+
+| Día (intervalo horario) | Con $P(48)$ estimado $[\text{mm}]$ | Con $P(48)$ real $[\text{mm}]$ | Cambio (real − estimado) $[\text{mm}]$ |
+| :--- | :---: | :---: | :---: |
+| 23 de junio ($24$ a $48\text{ h}$) | 28,3100 | 27,8000 | **-0,5100** |
+| 24 de junio ($48$ a $72\text{ h}$) | 31,8900 | 32,4000 | **+0,5100** |
+| **Suma 23 + 24 de junio ($24$ a $72\text{ h}$)** | **60,2000** | **60,2000** | **0,0000** |
+
+**Resultado:** Al reemplazar la estimación por el dato real, el 23 de junio **disminuye en $0,5100\text{ mm}$** (de $28,3100$ a $27,8000\text{ mm}$) y el 24 de junio **aumenta en $+0,5100\text{ mm}$** (de $31,8900$ a $32,4000\text{ mm}$).
+
+**Interpretación:** Un error en el nodo frontera $P(48)$ no altera el total acumulado de los dos días ($60,2000\text{ mm}$), sino que transfiere exactamente esos $0,5100\text{ mm}$ de un día al día contiguo con signos opuestos.
+
+![Lluvia diaria en Talca en P5](results/p5_lluvia_diaria_talca.png)
+
+---
+
+### 5.3 Relación con el Teorema Fundamental del Cálculo, la Pregunta 3 y la Pregunta 4
+
+**Fórmula y explicación:**  
+La intensidad de lluvia $i(t)$ $[\text{mm/h}]$ se define como la tasa instantánea de cambio de la lluvia acumulada, es decir, $i(t) = P'(t)$. Por lo tanto, $P(t)$ es una antiderivada (primitiva) de $i(t)$, y al aplicar la segunda parte del **Teorema Fundamental del Cálculo (Regla de Barrow)** entre $t = 0\text{ h}$ y $t = 96\text{ h}$ se cumple:
+
+$$\int_{0}^{96} i(t)\,dt = \int_{0}^{96} P'(t)\,dt = P(96) - P(0) = 155,8000\text{ mm} - 0,0000\text{ mm} = \mathbf{155,8000\text{ mm}}$$
+
+**Relación con las Preguntas 3 y 4:**  
+En la **Pregunta 3** diferenciamos la lluvia acumulada $P(t)$, en mm, para estimar la intensidad $i(t)$ en mm/h. En la **Pregunta 4** integramos el caudal medio diario $Q(t)$, en $\mathrm{m}^3/\mathrm{s}$, para estimar el volumen que pasó por el río. Como $t$ se mide en días, convertimos el paso de integración a segundos. Esto da $V(12)-V(0) = \left(86\,400\,\mathrm{s}/\text{día}\right)\int_0^{12}Q(t)\,dt$, en $\mathrm{m}^3$.
+
+---
+
+### 5.4 Volumen más confiable de la Pregunta 4 (en no más de 6 líneas)
+
+1. Elijo **Simpson 1/3**, que estima $2666,1292\text{ Mm}^3$ usando bloques de dos días.
+2. Para un caudal suave, el error compuesto es $O(h^2)$ en trapecio y $O(h^4)$ en ambas reglas de Simpson.
+3. Simpson 3/8 da $2666,2148\text{ Mm}^3$, a solo $0,0856\text{ Mm}^3$ de Simpson 1/3.
+4. La regla de Boole alcanza $O(h^6)$ si el caudal es suficientemente suave en sus bloques de cuatro días.
+5. Los promedios diarios ocultan las variaciones dentro de cada día. El error real de cada regla queda indeterminado.
+6. Prefiero Simpson 1/3 por sus bloques cortos y por la cercanía entre las dos estimaciones de Simpson.
+
+---
